@@ -10,7 +10,7 @@ host = os.getenv("DB_HOST") or os.getenv("POSTGRES_HOST", "database")
 user = os.getenv("DB_USER")
 password = os.getenv("DB_PASSWORD")
 db = os.getenv("DB_NAME")
-port = os.getenv("DB_PORT")
+port = os.getenv("DB_PORT", "5432")
 
 # Enlace para la conexión con la base de datos. asyncpg es un driver asíncrono para PostgreSQL
 DB_URL = os.getenv(
@@ -26,7 +26,5 @@ SessionLocal = async_sessionmaker(bind=engine, class_=AsyncSession, expire_on_co
 # Función generadora de sesión en la base de datos
 async def get_db_session():
     async with SessionLocal() as db:
-        try:
-            yield db
-        finally:
-            await db.close()
+        yield db
+    
