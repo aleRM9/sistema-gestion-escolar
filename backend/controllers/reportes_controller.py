@@ -102,7 +102,10 @@ async def obtenerNotasFinAnio(periodo_actual: str):
             promedio = 0
             for nota in lista_notas:
                 promedio+= float(nota)
-            promedio/=longitud
+            if longitud == 0:
+                promedios[alumno_id] = 0.0
+            else:
+                promedio/=longitud
             promedios[alumno_id] = promedio
         detalles_estudiantes = []
 
@@ -151,6 +154,7 @@ async def generarCobros(periodo_actual:str, mensualidades:list[float], mes:int):
         if not datos:
             return []
         cobros = []
+        
         for dato in datos:
             alumno_id = dato['alumno_id']
             grado = dato['grado']
@@ -524,7 +528,7 @@ async def obtenerDatosAcademicos( criterio_agrupacion: str= 'periodo_escolar', p
                         func.avg(modelo.Nota.calificacion).label('promedio'),
                         modelo.Profesor.nombre.label('valor')
                     ).select_from(modelo.Nota)
-                    .join(modelo.Inscripcion, modelo.Inscripcion.inscripcion_id == modelo.Inscripcion.inscripcion_id).join(modelo.Curso, modelo.Curso.curso_id == modelo.Inscripcion.curso_id)
+                    .join(modelo.Inscripcion, modelo.Inscripcion.inscripcion_id == modelo.Nota.inscripcion_id).join(modelo.Curso, modelo.Curso.curso_id == modelo.Inscripcion.curso_id)
                     .join(modelo.CursoProfesor, modelo.CursoProfesor.curso_id == modelo.Curso.curso_id)
                     .join(modelo.Profesor, modelo.Profesor.profesor_id == modelo.CursoProfesor.profesor_id).where(periodo_escolar_actual == modelo.Curso.periodo_escolar)
                     .group_by(modelo.Profesor.nombre)
