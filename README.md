@@ -1,65 +1,90 @@
 # sistema-gestion-escolar
 
-Sistema web de gestión escolar que permite la administración de colegios y
-automatización de reportes. En desarrollo con FastAPI, PostgreSQL y Docker.
+Sistema web de gestión escolar para la administración académica, control de notas, horarios y automatización de reportes. Desarrollado con **FastAPI**, **PostgreSQL**, **SQLAlchemy (async)** y **Docker Compose**.
+
+---
 
 ## Estado actual
 
-Módulo académico: materias, inscripciones y notas (con promedio por materia y
-boletín por alumno). Pendiente: representantes, alumnos, profesores, cobranza,
-nómina, autenticación con roles, interfaz y docker-compose.
+- **Infraestructura:** Contenerización con Docker Compose (`database`, `backend` y `frontend`).
+- **Base de datos:** Esquema completo en `database/init.sql` (tablas, restricciones, vistas/triggers de auditoría y choques de horario).
+- **Autenticación y roles:** OAuth2 Password Flow con JWT (`POST /auth/token`, `GET /auth/datos`) y control de acceso por `rol_id` (`1`, `2`, `3`).
+- **Módulos API:** Autenticación, Materias, Inscripciones, Notas (promedio y boletín), Aulas, Horarios, Reportes y Healthcheck.
+- **Frontend:** Estructura estática servida con Nginx (`frontend/src/`).
+
+---
 
 ## Requisitos
 
-- Python 3.12
-- PostgreSQL
+### Con Docker (Recomendado)
+- Docker y Docker Compose
 
-## Instalación
+### En entorno local (Opcional)
+- Python 3.12
+- PostgreSQL 17
+
+---
+
+## Instalación y Arranque con Docker Compose
 
 ```bash
-# 1. Entorno virtual e instalación de dependencias
-python -m venv .venv
-.venv\Scripts\activate          # Windows   (Linux/Mac: source .venv/bin/activate)
-pip install -r requirements.txt
-
-# 2. Variables de entorno
+# 1. Configurar variables de entorno
 copy .env.example .env          # Linux/Mac: cp .env.example .env
-#    ...y edita .env con tus datos de PostgreSQL
+# Edita .env con POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_DB, DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD y DB_JWT_SECRET
 
-# 3. Base de datos: crea la BD vacía y ejecuta el script
-createdb -U postgres gestion_escolar
-psql -U postgres -d gestion_escolar -f "PROYECTO LENGUAJES.sql"
+# 2. Construir y levantar los contenedores (Base de datos, Backend y Frontend)
+docker compose up -d --build
 
-# 4. Levantar la API (desde la carpeta raíz del proyecto)
-uvicorn backend.main:app --reload
+# 3. Verificar estado de los servicios
+docker compose ps
 ```
 
-Documentación interactiva en http://127.0.0.1:8000/docs
+- **Documentación interactiva (Swagger):** http://localhost:8000/docs
+- **Estado de salud API + BD:** http://localhost:8000/health
+- **Frontend:** http://localhost:3000
 
-## Endpoints
+### Acceso rápido a PostgreSQL en Docker
+
+```bash
+docker exec -it liceo_db psql -U postgres -d gestion_escolar
+```
+
+> **Nota:** `database/init.sql` se ejecuta automáticamente la primera vez que se crea el volumen `postgres_data`. Si se necesita reiniciar la base de datos desde cero, ejecute `docker compose down -v` y vuelva a levantarla.
+
+---
+
+## Autenticación y Roles
+
+Para ejecutar endpoints protegidos desde Swagger (`/docs`), primero inserta al menos un rol y un usuario (con contraseña hasheada en `bcrypt`) en PostgreSQL, y luego inicia sesión en el botón **Authorize** usando `username` (usuario o correo) y `password`.
+
+| `rol_id` | Rol sugerido | Permisos principales |
+|---|---|---|
+| `1` | Administrador | Gestión de materias (`POST/PUT/DELETE`), consulta/borrado de inscripciones, `GET /auth/datos` |
+| `2` | Profesor | Gestión de notas (`POST/GET {id}/PUT/DELETE`), consulta/borrado de inscripciones, `GET /auth/datos` |
+| `3` | Secretaría | Gestión de inscripciones (`POST/GET {id}/PUT`), consulta de materias y notas/promedios/boletines |
+
+---
+
+## Endpoints Principales
 
 | Recurso | Rutas |
 |---|---|
+| Salud | `GET /health` |
+| Autenticación | `POST /auth/token`, `GET /auth/datos` |
 | Materias | `POST/GET /materias/`, `GET/PUT/DELETE /materias/{id_materia}` |
 | Inscripciones | `POST/GET /inscripciones/`, `GET/PUT/DELETE /inscripciones/{id_inscripcion}` |
 | Notas | `POST/GET /notas/`, `GET/PUT/DELETE /notas/{id_notas}` |
-| Promedio | `GET /notas/promedio/{id_alumno}/{id_materia}?periodo=2025-2026` |
-| Boletín | `GET /notas/boletin/{id_alumno}?periodo=2025-2026` |
+| Promedio y Boletín | `GET /notas/promedio/{id_alumno}/{id_materia}?periodo=2025-2026`, `GET /notas/boletin/{id_alumno}?periodo=2025-2026` |
+| Aulas | `POST/GET /aulas/`, `GET/PUT/DELETE /aulas/{aula_id}` |
+| Horarios | `POST/GET /horarios/`, `GET/PUT/DELETE /horarios/{horario_id}` |
+| Reportes | `GET /reportes/academico`, `GET /reportes/finanzas`, `GET/POST /reportes/cron/*` |
 
-Sin `periodo`, el promedio y el boletín usan el periodo más reciente del alumno.
-Errores: `404` si no existe el recurso, `409` si hay duplicados o registros relacionados.
-CAMBIO: `PUT /notas/{id_notas}` requiere el encabezado `X-Usuario-Id` con un
-`usuario_id` existente en `usuarios`; la base lo usa para auditar cambios de
-calificación. Es un valor declarado por el cliente, no una identidad autenticada;
-al implementar autenticación debe derivarse del usuario validado por el servidor.
+Sin `periodo`, el promedio y el boletín usan el periodo más reciente del alumno.  
+Códigos de error estándar: `401` (no autenticado), `403` (sin permisos de rol), `404` (recurso no encontrado), `409` (duplicado o conflicto de integridad).
+
+---
 
 ## Notas para el equipo
 
-- CAMBIO: `PROYECTO LENGUAJES.sql` es la fuente de verdad de la base de datos;
-  los modelos de `backend/models` se alinean con sus tablas académicas. La app no
-  crea tablas por sí sola.
-
-## Historial de la corrección (para el equipo)
-
-En el código, cada ajuste queda marcado con un comentario `CAMBIO:` que explica
-qué se hizo y por qué. Los modelos y contratos deben seguir el SQL canónico.
+- **`database/init.sql`** es la fuente de verdad de la base de datos (incluye triggers y restricciones). Los modelos de `backend/models/` están alineados con este esquema.
+- Las importaciones internas del backend usan rutas absolutas desde la raíz del paquete (`from backend.models...`, `from backend.controllers...`), por lo que el servidor debe ejecutarse siempre como `backend.main:app` desde la raíz del proyecto (o `/app` en Docker).

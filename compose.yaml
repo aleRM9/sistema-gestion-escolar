@@ -6,7 +6,7 @@ services:
     env_file: .env
     # No hay puertos, porque la base de datos debe ser accesible desde la red interna
     healthcheck: # Verifica que PostgreSQL esté listo para recibir conexiones
-      test: ["CMD-SHELL", "pg_isready", "-U", "${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
       interval: 5s
       retries: 10
     volumes:
