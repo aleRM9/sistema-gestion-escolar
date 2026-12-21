@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docentes y Personal - Liceo | Flat Design 2.0</title>
+    <meta name="description" content="Gestión del personal docente, asignaturas y desempeño del Liceo.">
+    <!-- Hojas de Estilo Modulares Compartidas -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Overlay oscuro para móviles -->
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+        <!-- Menú Lateral -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <button id="toggle-btn" class="toggle-btn" aria-label="Alternar menú lateral" title="Alternar menú">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="22" height="22">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+                <div class="logo-wrapper">
+                    <h1 class="logo-text">Liceo</h1>
+                </div>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li data-section="inicio">
+                    <a href="index.html" title="Inicio / Dashboard">
+                        <span class="icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                            </svg>
+                        </span>
+                        <span class="text">Inicio</span>
+                    </a>
+                </li>
+                <li data-section="academico">
+                    <a href="academico.html" title="Académico / Contenido">
+                        <span class="icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                            </svg>
+                        </span>
+                        <span class="text">Académico</span>
+                    </a>
+                </li>
+                <li data-section="estudiantes">
+                    <a href="estudiantes.html" title="Estudiantes">
+                        <span class="icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                        </span>
+                        <span class="text">Estudiantes</span>
+                    </a>
+                </li>
+                <li class="active" data-section="docentes">
+                    <a href="docentes.html" title="Docentes y Calificaciones">
+                        <span class="icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                        </span>
+                        <span class="text">Docentes</span>
+                    </a>
+                </li>
+                <li data-section="horarios">
+                    <a href="horarios.html" title="Horarios y Aulas">
+                        <span class="icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                                <path d="m9 16 2 2 4-4"></path>
+                            </svg>
+                        </span>
+                        <span class="text">Horarios</span>
+                    </a>
+                </li>
+                <li data-section="pagos">
+                    <a href="pagos.html" title="Familias y Pagos">
+                        <span class="icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                                <line x1="1" y1="10" x2="23" y2="10"></line>
+                            </svg>
+                        </span>
+                        <span class="text">Pagos</span>
+                    </a>
+                </li>
+                <li data-section="configuracion">
+                    <a href="configuracion.html" title="Configuración / Sistema">
+                        <span class="icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="3"></circle>
+                                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                            </svg>
+                        </span>
+                        <span class="text">Configuración</span>
+                    </a>
+                </li>
+                <li data-section="logout" style="margin-top: auto;">
+                    <a href="#logout" title="Cerrar Sesión">
+                        <span class="icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                <polyline points="16 17 21 12 16 7"></polyline>
+                                <line x1="21" y1="12" x2="9" y2="12"></line>
+                            </svg>
+                        </span>
+                        <span class="text">Cerrar Sesión</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Contenedor Principal -->
+        <main class="main-content">
+            <!-- Barra Superior -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="mobile-menu-btn" id="mobile-toggle-btn" aria-label="Abrir menú">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    </button>
+                    <!-- Buscador -->
+                    <div class="search-box">
+                        <span class="search-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                        </span>
+                        <input type="text" class="search-input" placeholder="Buscar docente, especialidad o materia..." aria-label="Buscar">
+                    </div>
+                </div>
+
+                <div class="header-actions">
+                    <button class="header-icon-btn" title="Aplicaciones" aria-label="Aplicaciones">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="14" width="7" height="7"></rect>
+                            <rect x="3" y="14" width="7" height="7"></rect>
+                        </svg>
+                    </button>
+
+                    <button class="header-icon-btn" id="notif-btn" title="Notificaciones" aria-label="Notificaciones">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        </svg>
+                        <span class="notification-dot"></span>
+                    </button>
+
+                    <div class="header-divider"></div>
+
+                    <div class="user-profile" id="user-profile-menu">
+                        <div class="avatar-wrapper">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%233b82f6'/%3E%3Ctext x='50%25' y='54%25' font-size='24' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle' dominant-baseline='middle'%3EGA%3C/text%3E%3C/svg%3E" alt="Avatar Administrador" class="user-avatar">
+                            <span class="user-status-dot"></span>
+                        </div>
+                        <div class="user-info">
+                            <span class="user-name">Gabriel A.</span>
+                            <span class="user-role">Administrador</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Cuerpo de Docentes -->
+            <div class="dashboard-body">
+                <div class="dashboard-header-area">
+                    <div>
+                        <h2 class="dashboard-title">Personal Docente</h2>
+                        <p class="dashboard-subtitle">Directorio de profesores, carga horaria y evaluación de desempeño</p>
+                    </div>
+                </div>
+
+                <!-- Métricas Docentes -->
+                <div class="metrics-grid" style="grid-template-columns: repeat(4, 1fr); margin-bottom: 24px;">
+                    <div class="card">
+                        <div class="card-header-top">
+                            <div class="card-info">
+                                <span class="card-title">Docentes Activos</span>
+                                <h3 class="card-value">19.580</h3>
+                            </div>
+                            <div class="card-icon-badge">👨‍🏫</div>
+                        </div>
+                        <div style="font-size: 0.8rem; color: var(--success); font-weight: 600;">+2.1% en plantilla</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header-top">
+                            <div class="card-info">
+                                <span class="card-title">En Aula Hoy</span>
+                                <h3 class="card-value">19.080</h3>
+                            </div>
+                            <div class="card-icon-badge" style="background-color: #ecfdf5; color: var(--success);">📅</div>
+                        </div>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary);">97.4% de asistencia docente</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header-top">
+                            <div class="card-info">
+                                <span class="card-title">Licencias / Permisos</span>
+                                <h3 class="card-value">500</h3>
+                            </div>
+                            <div class="card-icon-badge" style="background-color: #fffbeb; color: var(--warning);">📋</div>
+                        </div>
+                        <div style="font-size: 0.8rem; color: var(--warning); font-weight: 600;">Con reemplazo cubierto</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header-top">
+                            <div class="card-info">
+                                <span class="card-title">Evaluación Promedio</span>
+                                <h3 class="card-value">9.6</h3>
+                            </div>
+                            <div class="card-icon-badge">⭐</div>
+                        </div>
+                        <div style="font-size: 0.8rem; color: var(--primary); font-weight: 600;">Rendimiento destacado</div>
+                    </div>
+                </div>
+
+                <!-- Barra de Herramientas -->
+                <div class="toolbar">
+                    <div class="toolbar-left">
+                        <select class="select-input" id="filtro-depto">
+                            <option value="todos">Todos los Departamentos</option>
+                            <option value="matemáticas">Matemáticas</option>
+                            <option value="ciencias">Ciencias Naturales</option>
+                            <option value="lenguaje">Lengua y Literatura</option>
+                            <option value="historia">Historia y Cs. Sociales</option>
+                            <option value="tecnología">Tecnología e Informática</option>
+                        </select>
+
+                        <select class="select-input" id="filtro-jornada">
+                            <option value="todos">Todas las Jornadas</option>
+                            <option value="completa">Jornada Completa</option>
+                            <option value="mañana">Turno Mañana</option>
+                            <option value="tarde">Turno Tarde</option>
+                        </select>
+                    </div>
+
+                    <div class="toolbar-right">
+                        <button class="btn btn-outline" onclick="mostrarNotificacion('Exportando nómina docente a PDF...', '📑')">
+                            Exportar Nómina
+                        </button>
+                        <button class="btn btn-primary" id="btn-nuevo-docente">
+                            + Nuevo Docente
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tabla de Personal Docente -->
+                <div class="table-card">
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Profesor / Especialista</th>
+                                    <th>Asignatura Principal</th>
+                                    <th>Carga Horaria</th>
+                                    <th>Jornada</th>
+                                    <th>Estado Actual</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-docentes-body">
+                                <tr data-depto="matemáticas" data-jornada="completa">
+                                    <td>
+                                        <div class="user-cell">
+                                            <div class="table-avatar" style="background-color: #eff6ff; color: #2563eb;">CM</div>
+                                            <div class="user-cell-info">
+                                                <span class="user-cell-name">Prof. Carlos Mendoza</span>
+                                                <span class="user-cell-sub">Matemáticas y Cálculo • DOC-2026-004</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><strong>Álgebra y Trigonometría</strong></td>
+                                    <td>40 hrs / sem</td>
+                                    <td>
+                                        <span class="badge badge-info"><span class="badge-dot"></span> Completa</span>
+                                    </td>
+                                    <td>
+                                        <span class="badge badge-success"><span class="badge-dot"></span> Activo en Aula</span>
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-outline" style="padding: 4px 10px; font-size: 0.8rem;" onclick="mostrarNotificacion('Horario del Prof. Carlos Mendoza cargado', '📅')">Ver Horario</button>
+                                    </td>
+                                </tr>
+
+                                <tr data-depto="ciencias" data-jornada="mañana">
+                                    <td>
+                                        <div class="user-cell">
+                                            <div class="table-avatar" style="background-color: #ecfdf5; color: #059669;">MR</div>
+                                            <div class="user-cell-info">
+                                                <span class="user-cell-name">Prof. María Elena Rojas</span>
+                                                <span class="user-cell-sub">Química y Biología • DOC-2026-012</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><strong>Química General y Orgánica</strong></td>
+                                    <td>36 hrs / sem</td>
+                                    <td>
+                                        <span class="badge badge-neutral"><span class="badge-dot"></span> Mañana</span>
+                                    </td>
+                                    <td>
+                                        <span class="badge badge-success"><span class="badge-dot"></span> Activo en Aula</span>
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-outline" style="padding: 4px 10px; font-size: 0.8rem;" onclick="mostrarNotificacion('Horario de la Prof. María Elena Rojas cargado', '📅')">Ver Horario</button>
+                                    </td>
+                                </tr>
+
+                                <tr data-depto="lenguaje" data-jornada="tarde">
+                                    <td>
+                                        <div class="user-cell">
+                                            <div class="table-avatar">AV</div>
+                                            <div class="user-cell-info">
+                                                <span class="user-cell-name">Prof. Andrés Villalobos</span>
+                                                <span class="user-cell-sub">Literatura y Redacción • DOC-2026-088</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><strong>Literatura Hispanoamericana</strong></td>
+                                    <td>32 hrs / sem</td>
+                                    <td>
+                                        <span class="badge badge-neutral"><span class="badge-dot"></span> Tarde</span>
+                                    </td>
+                                    <td>
+                                        <span class="badge badge-success"><span class="badge-dot"></span> Activo en Aula</span>
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-outline" style="padding: 4px 10px; font-size: 0.8rem;" onclick="mostrarNotificacion('Horario del Prof. Andrés Villalobos cargado', '📅')">Ver Horario</button>
+                                    </td>
+                                </tr>
+
+                                <tr data-depto="historia" data-jornada="mañana">
+                                    <td>
+                                        <div class="user-cell">
+                                            <div class="table-avatar" style="background-color: #fffbeb; color: #d97706;">PA</div>
+                                            <div class="user-cell-info">
+                                                <span class="user-cell-name">Prof. Patricia Alarcón</span>
+                                                <span class="user-cell-sub">Historia y Geografía • DOC-2026-021</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><strong>Historia Contemporánea</strong></td>
+                                    <td>20 hrs / sem</td>
+                                    <td>
+                                        <span class="badge badge-neutral"><span class="badge-dot"></span> Mañana</span>
+                                    </td>
+                                    <td>
+                                        <span class="badge badge-warning"><span class="badge-dot"></span> Licencia Médica</span>
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-outline" style="padding: 4px 10px; font-size: 0.8rem;" onclick="mostrarNotificacion('Expediente de reemplazo para la Prof. Patricia Alarcón', '⚠️')">Ver Reemplazo</button>
+                                    </td>
+                                </tr>
+
+                                <tr data-depto="tecnología" data-jornada="completa">
+                                    <td>
+                                        <div class="user-cell">
+                                            <div class="table-avatar" style="background-color: #eff6ff; color: #2563eb;">RS</div>
+                                            <div class="user-cell-info">
+                                                <span class="user-cell-name">Prof. Roberto San Martín</span>
+                                                <span class="user-cell-sub">Informática y Robótica • DOC-2026-035</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><strong>Programación y Robótica</strong></td>
+                                    <td>40 hrs / sem</td>
+                                    <td>
+                                        <span class="badge badge-info"><span class="badge-dot"></span> Completa</span>
+                                    </td>
+                                    <td>
+                                        <span class="badge badge-success"><span class="badge-dot"></span> Activo en Aula</span>
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-outline" style="padding: 4px 10px; font-size: 0.8rem;" onclick="mostrarNotificacion('Horario del Prof. Roberto San Martín cargado', '📅')">Ver Horario</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="table-pagination">
+                        <span>Mostrando <strong>1 - 5</strong> de <strong>19.580</strong> docentes</span>
+                        <div class="pagination-controls">
+                            <button class="pagination-btn" disabled>Anterior</button>
+                            <button class="pagination-btn active">1</button>
+                            <button class="pagination-btn">2</button>
+                            <button class="pagination-btn">Siguiente</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Registrar Nuevo Docente -->
+    <div class="modal-overlay" id="modal-docente">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 class="modal-title">Registrar Nuevo Docente</h3>
+                <span class="modal-close-btn" id="btn-cerrar-modal-docente">&times;</span>
+            </div>
+            <form id="form-nuevo-docente">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="form-label" for="campo-docente-nombre">Nombre y Apellidos del Docente *</label>
+                        <input type="text" id="campo-docente-nombre" class="input-clean" placeholder="Ej: Marcela Benítez Soto" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="campo-docente-depto">Departamento *</label>
+                            <select id="campo-docente-depto" class="select-input" required>
+                                <option value="Matemáticas">Matemáticas</option>
+                                <option value="Ciencias">Ciencias Naturales</option>
+                                <option value="Lenguaje">Lengua y Literatura</option>
+                                <option value="Historia">Historia y Cs. Sociales</option>
+                                <option value="Tecnología">Tecnología e Informática</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="campo-docente-jornada">Jornada</label>
+                            <select id="campo-docente-jornada" class="select-input">
+                                <option value="Completa">Jornada Completa</option>
+                                <option value="Mañana">Turno Mañana</option>
+                                <option value="Tarde">Turno Tarde</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="campo-docente-materia">Cátedra / Asignatura Principal *</label>
+                            <input type="text" id="campo-docente-materia" class="input-clean" placeholder="Ej: Física Fundamental" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="campo-docente-horas">Carga Horaria Semanal</label>
+                            <input type="number" id="campo-docente-horas" class="input-clean" value="36" min="10" max="44">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="btn-cancelar-modal-docente">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Docente</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Scripts Modulares Compartidos -->
+    <script src="js/sidebar.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/docentes.js"></script>
+</body>
+</html>
+
