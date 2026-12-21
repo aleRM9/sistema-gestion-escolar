@@ -1,0 +1,224 @@
+/* ==========================================================================
+   SIDEBAR.CSS - Menú Lateral Minimalista Flat Design 2.0
+   ========================================================================== */
+
+/* Contenedor del Sidebar */
+.sidebar {
+    position: sticky;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: var(--sidebar-full-width);
+    min-width: var(--sidebar-full-width);
+    /* Efecto bicapa fiel al diseño: riel oscuro para iconos + panel blanco para textos */
+    background: linear-gradient(
+        to right,
+        var(--sidebar-rail-bg) var(--sidebar-rail-width),
+        var(--sidebar-panel-bg) var(--sidebar-rail-width)
+    );
+    border-right: 1px solid var(--border-color);
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.03);
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    transition: width var(--transition-smooth), min-width var(--transition-smooth), transform var(--transition-smooth);
+    user-select: none;
+    overflow-x: hidden;
+}
+
+/* Encabezado del Sidebar (Logo y Botón Toggle) */
+.sidebar-header {
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid rgba(226, 232, 240, 0.5);
+    background: inherit;
+    flex-shrink: 0;
+}
+
+/* Botón Hamburguesa Toggle */
+.sidebar-header .toggle-btn {
+    width: var(--sidebar-rail-width);
+    min-width: var(--sidebar-rail-width);
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    color: #ffffff;
+    font-size: 1.25rem;
+    cursor: pointer;
+    border: none;
+    transition: background var(--transition-fast), transform var(--transition-fast);
+}
+
+.sidebar-header .toggle-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-header .toggle-btn:active {
+    transform: scale(0.94);
+}
+
+/* Logo "Liceo" */
+.logo-wrapper {
+    flex: 1;
+    padding-left: 18px;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    overflow: hidden;
+    transition: opacity var(--transition-base), transform var(--transition-base);
+}
+
+.logo-text {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #1a2b49;
+    letter-spacing: -0.02em;
+}
+
+/* Menú de Navegación */
+.sidebar-menu {
+    list-style: none;
+    padding: 16px 0;
+    margin: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.sidebar-menu li {
+    position: relative;
+    width: 100%;
+}
+
+.sidebar-menu a {
+    display: flex;
+    align-items: center;
+    height: 48px;
+    text-decoration: none;
+    transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+/* Riel de Iconos (columna izquierda sobre fondo oscuro) */
+.sidebar-menu .icon {
+    width: var(--sidebar-rail-width);
+    min-width: var(--sidebar-rail-width);
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    font-size: 1.15rem;
+    transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.sidebar-menu .icon svg {
+    width: 20px;
+    height: 20px;
+    stroke-width: 2;
+}
+
+/* Columna de Texto (sobre fondo blanco) */
+.sidebar-menu .text {
+    flex: 1;
+    padding: 8px 16px;
+    margin-right: 14px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: #475569;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+}
+
+/* Hover States */
+.sidebar-menu li:hover .icon {
+    color: #ffffff;
+    transform: scale(1.08);
+}
+
+.sidebar-menu li:hover .text {
+    color: var(--primary);
+    background-color: #f8fafc;
+}
+
+/* Active State (Ítem Seleccionado estilo Flat 2.0) */
+.sidebar-menu li.active .icon {
+    color: #ffffff;
+}
+
+.sidebar-menu li.active .text {
+    color: #1a2b49;
+    background-color: #e9edf5;
+    font-weight: 700;
+}
+
+/* Indicador lateral sutil para el ítem activo */
+.sidebar-menu li.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 28px;
+    background-color: var(--primary);
+    border-radius: 0 4px 4px 0;
+    z-index: 2;
+}
+
+/* ==========================================================================
+   ESTADO COLAPSADO (.collapsed)
+   ========================================================================== */
+.sidebar.collapsed {
+    width: var(--sidebar-rail-width);
+    min-width: var(--sidebar-rail-width);
+    background: var(--sidebar-rail-bg);
+}
+
+.sidebar.collapsed .logo-wrapper,
+.sidebar.collapsed .sidebar-menu .text {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(-10px);
+}
+
+.sidebar.collapsed .sidebar-menu a {
+    justify-content: center;
+}
+
+.sidebar.collapsed .sidebar-menu li.active::before {
+    height: 32px;
+}
+
+/* ==========================================================================
+   RESPONSIVIDAD MÓVIL Y TABLET
+   ========================================================================== */
+@media (max-width: 900px) {
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        transform: translateX(-100%);
+        box-shadow: 4px 0 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .sidebar.mobile-open {
+        transform: translateX(0);
+    }
+
+    /* En móvil, cuando está abierto se muestra completo */
+    .sidebar.collapsed {
+        transform: translateX(-100%);
+    }
+}
+

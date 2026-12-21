@@ -1,0 +1,7 @@
+1-Menú principal 
+2-Apartado del estudiante
+3-Apartado del profesor y personal docente 
+4-Académico (plan de 4-estudios y evaluaciones) 
+5-Horarios y Aulas 
+6-Administración y pagos 
+7-Configuración / sistema

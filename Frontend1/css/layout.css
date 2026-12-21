@@ -1,0 +1,93 @@
+/* ==========================================================================
+   LAYOUT.CSS - Estructura Principal, Rejillas y Contenedores
+   ========================================================================== */
+
+/* Contenedor Maestro de la Aplicación */
+.app-container {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    position: relative;
+    background-color: var(--bg-main);
+}
+
+/* Área de Contenido Principal */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0; /* Previene desbordamiento en Flexbox */
+    min-height: 100vh;
+    background-color: var(--bg-main);
+    transition: all var(--transition-smooth);
+}
+
+/* Cuerpo del Dashboard */
+.dashboard-body {
+    flex: 1;
+    padding: 28px 36px 40px;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+/* Encabezado de la Sección de Contenido */
+.dashboard-header-area {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.dashboard-title {
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+}
+
+.dashboard-subtitle {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}
+
+/* Overlay para oscurecer el fondo en móviles cuando el menú está abierto */
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(3px);
+    z-index: 90;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--transition-base), visibility var(--transition-base);
+}
+
+.sidebar-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Responsividad de Layout */
+@media (max-width: 1024px) {
+    .dashboard-body {
+        padding: 24px 20px 32px;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-body {
+        padding: 16px 16px 28px;
+    }
+
+    .dashboard-header-area {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+}
+

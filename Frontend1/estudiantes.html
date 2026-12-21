@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estudiantes - Liceo | Flat Design 2.0</title>
+    <meta name="description" content="Directorio y expedientes académicos de estudiantes del Liceo.">
+    <!-- Hojas de Estilo Modulares Compartidas -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Overlay oscuro para dispositivos móviles -->
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+        <!-- Menú Lateral (Sidebar Bicapa) -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <button id="toggle-btn" class="toggle-btn" aria-label="Colapsar o expandir menú lateral" title="Alternar menú">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="22" height="22">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+                <div class="logo-wrapper">
+                    <h1 class="logo-text">Liceo</h1>
+                </div>
+            </div>
+
+            <!-- Navegación -->
+            <ul class="sidebar-menu">
+                <li data-section="inicio">
+                    <a href="index.html" title="Inicio / Dashboard">
+                        <span class="icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                            </svg>
+                        </span>
+                        <span class="text">Inicio</span>
+                    </a>
+                </li>
+                <li data-section="academico">
+                    <a href="academico.html" title="Académico / Contenido">
+                        <span class="icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                            </svg>
+                        </span>
+                        <span class="text">Académico</span>
+                    </a>
+                </li>
+                <li class="active" data-section="estudiantes">
+                    <a href="estudiantes.html" title="Estudiantes">
+                        <span class="icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                        </span>
+                        <span class="text">Estudiantes</span>
+                    </a>
+                </li>
+                <li data-section="docentes">
+                    <a href="docentes.html" title="Docentes y Calificaciones">
+                        <span class="icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                        </span>
+                        <span class="text">Docentes</span>
+                    </a>
+                </li>
+                <li data-section="horarios">
+                    <a href="horarios.html" title="Horarios y Aulas">
+                        <span class="icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                                <path d="m9 16 2 2 4-4"></path>
+                            </svg>
+                        </span>
+                        <span class="text">Horarios</span>
+                    </a>
+                </li>
+                <li data-section="pagos">
+                    <a href="pagos.html" title="Familias y Pagos">
+                        <span class="icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                                <line x1="1" y1="10" x2="23" y2="10"></line>
+                            </svg>
+                        </span>
+                        <span class="text">Pagos</span>
+                    </a>
+                </li>
+                <li data-section="configuracion">
+                    <a href="configuracion.html" title="Configuración / Sistema">
+                        <span class="icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="3"></circle>
+                                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                            </svg>
+                        </span>
+                        <span class="text">Configuración</span>
+                    </a>
+                </li>
+                <li data-section="logout" style="margin-top: auto;">
+                    <a href="#logout" title="Cerrar Sesión">
+                        <span class="icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                <polyline points="16 17 21 12 16 7"></polyline>
+                                <line x1="21" y1="12" x2="9" y2="12"></line>
+                            </svg>
+                        </span>
+                        <span class="text">Cerrar Sesión</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Contenedor Principal (Main Content) -->
+        <main class="main-content">
+            <!-- Barra Superior (Top Header) -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="mobile-menu-btn" id="mobile-toggle-btn" aria-label="Abrir menú">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    </button>
+                    <!-- Buscador -->
+                    <div class="search-box">
+                        <span class="search-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                        </span>
+                        <input type="text" class="search-input" placeholder="Buscar por nombre, código o grado..." aria-label="Buscar">
+                    </div>
+                </div>
+
+                <!-- Acciones Rápidas y Perfil -->
+                <div class="header-actions">
+                    <button class="header-icon-btn" title="Aplicaciones del Liceo" aria-label="Aplicaciones">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="14" width="7" height="7"></rect>
+                            <rect x="3" y="14" width="7" height="7"></rect>
+                        </svg>
+                    </button>
+
+                    <button class="header-icon-btn" id="notif-btn" title="Notificaciones" aria-label="Notificaciones">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        </svg>
+                        <span class="notification-dot"></span>
+                    </button>
+
+                    <div class="header-divider"></div>
+
+                    <!-- Perfil de Usuario -->
+                    <div class="user-profile" id="user-profile-menu">
+                        <div class="avatar-wrapper">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%233b82f6'/%3E%3Ctext x='50%25' y='54%25' font-size='24' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle' dominant-baseline='middle'%3EGA%3C/text%3E%3C/svg%3E" alt="Avatar Administrador" class="user-avatar">
+                            <span class="user-status-dot"></span>
+                        </div>
+                        <div class="user-info">
+                            <span class="user-name">Gabriel A.</span>
+                            <span class="user-role">Administrador</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Cuerpo de la Sección Estudiantes -->
+            <div class="dashboard-body">
+                <div class="dashboard-header-area">
+                    <div>
+                        <h2 class="dashboard-title">Directorio de Estudiantes</h2>
+                        <p class="dashboard-subtitle">Gestión integral, fichas académicas y seguimiento de matrícula 2026</p>
+                    </div>
+                </div>
+
+                <!-- Tarjetas de Métricas de Estudiantes -->
+                <div class="metrics-grid" style="grid-template-columns: repeat(4, 1fr); margin-bottom: 24px;">
+                    <div class="card">
+                        <div class="card-header-top">
+                            <div class="card-info">
+                                <span class="card-title">Total Matriculados</span>
+                                <h3 class="card-value">22.336</h3>
+                            </div>
+                            <div class="card-icon-badge">👥</div>
+                        </div>
+                        <div style="font-size: 0.8rem; color: var(--success); font-weight: 600;">+3.4% vs año anterior</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header-top">
+                            <div class="card-info">
+                                <span class="card-title">Alumnos Regulares</span>
+                                <h3 class="card-value">21.450</h3>
+                            </div>
+                            <div class="card-icon-badge">🎓</div>
+                        </div>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary);">96.0% del total activo</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header-top">
+                            <div class="card-info">
+                                <span class="card-title">Estudiantes Becados</span>
+                                <h3 class="card-value">485</h3>
+                            </div>
+                            <div class="card-icon-badge">⭐</div>
+                        </div>
+                        <div style="font-size: 0.8rem; color: var(--primary); font-weight: 600;">Programa de Excelencia</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header-top">
+                            <div class="card-info">
+                                <span class="card-title">En Observación</span>
+                                <h3 class="card-value">401</h3>
+                            </div>
+                            <div class="card-icon-badge" style="background-color: #fffbeb; color: var(--warning);">⚠️</div>
+                        </div>
+                        <div style="font-size: 0.8rem; color: var(--warning); font-weight: 600;">Seguimiento tutorial</div>
+                    </div>
+                </div>
+
+                <!-- Barra de Herramientas y Filtros (Toolbar) -->
+                <div class="toolbar">
+                    <div class="toolbar-left">
+                        <!-- Filtro por Grado/Curso -->
+                        <select class="select-input" id="filtro-curso">
+                            <option value="todos">Todos los Cursos</option>
+                            <option value="1º Año">1º Año</option>
+                            <option value="2º Año">2º Año</option>
+                            <option value="3º Año">3º Año</option>
+                            <option value="4º Año">4º Año</option>
+                            <option value="5º Año">5º Año</option>
+                        </select>
+
+                        <!-- Filtro por Estado -->
+                        <select class="select-input" id="filtro-estado">
+                            <option value="todos">Todos los Estados</option>
+                            <option value="regular">Regular</option>
+                            <option value="becado">Becado</option>
+                            <option value="en observación">En Observación</option>
+                        </select>
+                    </div>
+
+                    <div class="toolbar-right">
+                        <button class="btn btn-outline" id="btn-exportar">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            Exportar Excel
+                        </button>
+
+                        <button class="btn btn-primary" id="btn-nuevo-estudiante">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            + Nuevo Estudiante
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tabla de Datos (Clean UI Data Table) -->
+                <div class="table-card">
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Estudiante</th>
+                                    <th>Grado y Sección</th>
+                                    <th>Asistencia</th>
+                                    <th>Promedio</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-estudiantes-body">
+                                <!-- Estudiante 1 -->
+                                <tr data-curso="3º año" data-estado="regular">
+                                    <td>
+                                        <div class="user-cell">
+                                            <div class="table-avatar">SM</div>
+                                            <div class="user-cell-info">
+                                                <span class="user-cell-name">Sofía Martínez Castro</span>
+                                                <span class="user-cell-sub">EST-2026-0142 • Tutor: Elena Castro</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><strong>3º Año - Sec. A</strong></td>
+                                    <td>98.4%</td>
+                                    <td><strong>9.4 / 10</strong></td>
+                                    <td>
+                                        <span class="badge badge-success">
+                                            <span class="badge-dot"></span> Regular
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-outline" style="padding: 4px 10px; font-size: 0.8rem;" onclick="mostrarNotificacion('Ficha de Sofía Martínez cargada', '📁')">Ver Ficha</button>
+                                    </td>
+                                </tr>
+
+                                <!-- Estudiante 2 -->
+                                <tr data-curso="2º año" data-estado="becado">
+                                    <td>
+                                        <div class="user-cell">
+                                            <div class="table-avatar" style="background-color: #eff6ff; color: #2563eb;">MF</div>
+                                            <div class="user-cell-info">
+                                                <span class="user-cell-name">Mateo Fernández Silva</span>
+                                                <span class="user-cell-sub">EST-2026-0891 • Tutor: Roberto Fernández</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><strong>2º Año - Sec. B</strong></td>
+                                    <td>95.0%</td>
+                                    <td><strong>8.9 / 10</strong></td>
+                                    <td>
+                                        <span class="badge badge-info">
+                                            <span class="badge-dot"></span> Becado
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-outline" style="padding: 4px 10px; font-size: 0.8rem;" onclick="mostrarNotificacion('Ficha de Mateo Fernández cargada', '📁')">Ver Ficha</button>
+                                    </td>
+                                </tr>
+
+                                <!-- Estudiante 3 -->
+                                <tr data-curso="4º año" data-estado="becado">
+                                    <td>
+                                        <div class="user-cell">
+                                            <div class="table-avatar">CR</div>
+                                            <div class="user-cell-info">
+                                                <span class="user-cell-name">Camila Rodríguez Peña</span>
+                                                <span class="user-cell-sub">EST-2026-1033 • Tutor: Carmen Peña</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><strong>4º Año - Sec. A</strong></td>
+                                    <td>99.1%</td>
+                                    <td><strong>9.8 / 10</strong></td>
+                                    <td>
+                                        <span class="badge badge-info">
+                                            <span class="badge-dot"></span> Becado
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-outline" style="padding: 4px 10px; font-size: 0.8rem;" onclick="mostrarNotificacion('Ficha de Camila Rodríguez cargada', '📁')">Ver Ficha</button>
+                                    </td>
+                                </tr>
+
+                                <!-- Estudiante 4 -->
+                                <tr data-curso="1º año" data-estado="en observación">
+                                    <td>
+                                        <div class="user-cell">
+                                            <div class="table-avatar" style="background-color: #fffbeb; color: #d97706;">LG</div>
+                                            <div class="user-cell-info">
+                                                <span class="user-cell-name">Lucas Gómez Vargas</span>
+                                                <span class="user-cell-sub">EST-2026-0310 • Tutor: Javier Gómez</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><strong>1º Año - Sec. C</strong></td>
+                                    <td>82.3%</td>
+                                    <td><strong>6.2 / 10</strong></td>
+                                    <td>
+                                        <span class="badge badge-warning">
+                                            <span class="badge-dot"></span> En Observación
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-outline" style="padding: 4px 10px; font-size: 0.8rem;" onclick="mostrarNotificacion('Expediente de Lucas Gómez en revisión', '⚠️')">Ver Ficha</button>
+                                    </td>
+                                </tr>
+
+                                <!-- Estudiante 5 -->
+                                <tr data-curso="3º año" data-estado="regular">
+                                    <td>
+                                        <div class="user-cell">
+                                            <div class="table-avatar">VL</div>
+                                            <div class="user-cell-info">
+                                                <span class="user-cell-name">Valentina López Morales</span>
+                                                <span class="user-cell-sub">EST-2026-0562 • Tutor: Patricia Morales</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><strong>3º Año - Sec. B</strong></td>
+                                    <td>97.2%</td>
+                                    <td><strong>9.1 / 10</strong></td>
+                                    <td>
+                                        <span class="badge badge-success">
+                                            <span class="badge-dot"></span> Regular
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-outline" style="padding: 4px 10px; font-size: 0.8rem;" onclick="mostrarNotificacion('Ficha de Valentina López cargada', '📁')">Ver Ficha</button>
+                                    </td>
+                                </tr>
+
+                                <!-- Estudiante 6 -->
+                                <tr data-curso="5º año" data-estado="regular">
+                                    <td>
+                                        <div class="user-cell">
+                                            <div class="table-avatar">SM</div>
+                                            <div class="user-cell-info">
+                                                <span class="user-cell-name">Santiago Morales Rivas</span>
+                                                <span class="user-cell-sub">EST-2026-0924 • Tutor: Daniel Morales</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><strong>5º Año - Sec. A</strong></td>
+                                    <td>94.6%</td>
+                                    <td><strong>8.5 / 10</strong></td>
+                                    <td>
+                                        <span class="badge badge-success">
+                                            <span class="badge-dot"></span> Regular
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-outline" style="padding: 4px 10px; font-size: 0.8rem;" onclick="mostrarNotificacion('Ficha de Santiago Morales cargada', '📁')">Ver Ficha</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Paginación de Tabla -->
+                    <div class="table-pagination">
+                        <span>Mostrando <strong>1 - 6</strong> de <strong>22.336</strong> estudiantes</span>
+                        <div class="pagination-controls">
+                            <button class="pagination-btn" disabled>Anterior</button>
+                            <button class="pagination-btn active">1</button>
+                            <button class="pagination-btn">2</button>
+                            <button class="pagination-btn">3</button>
+                            <button class="pagination-btn">Siguiente</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal para Agregar Nuevo Estudiante -->
+    <div class="modal-overlay" id="modal-estudiante">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 class="modal-title">Registrar Nuevo Estudiante</h3>
+                <span class="modal-close-btn" id="btn-cerrar-modal">&times;</span>
+            </div>
+            <form id="form-nuevo-estudiante">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="form-label" for="campo-nombre">Nombre Completo del Alumno *</label>
+                        <input type="text" id="campo-nombre" class="input-clean" placeholder="Ej: Daniela Andrea Paredes" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="campo-codigo">Código de Matrícula</label>
+                            <input type="text" id="campo-codigo" class="input-clean" placeholder="Auto-generado si está vacío">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="campo-estado">Condición / Estado</label>
+                            <select id="campo-estado" class="select-input">
+                                <option value="Regular">Regular</option>
+                                <option value="Becado">Becado</option>
+                                <option value="En Observación">En Observación</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="campo-curso">Grado / Nivel *</label>
+                            <select id="campo-curso" class="select-input" required>
+                                <option value="1º Año">1º Año</option>
+                                <option value="2º Año">2º Año</option>
+                                <option value="3º Año" selected>3º Año</option>
+                                <option value="4º Año">4º Año</option>
+                                <option value="5º Año">5º Año</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="campo-seccion">Sección</label>
+                            <select id="campo-seccion" class="select-input">
+                                <option value="A">Sección A</option>
+                                <option value="B">Sección B</option>
+                                <option value="C">Sección C</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="campo-apoderado">Nombre del Apoderado / Tutor</label>
+                        <input type="text" id="campo-apoderado" class="input-clean" placeholder="Ej: Patricia Paredes (Madre)">
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="btn-cancelar-modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Estudiante</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Contenedor dinámico de Notificaciones Toast -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Scripts Modulares Compartidos -->
+    <script src="js/sidebar.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/estudiantes.js"></script>
+</body>
+</html>
+
