@@ -88,3 +88,4 @@ Códigos de error estándar: `401` (no autenticado), `403` (sin permisos de rol)
 
 - **`database/init.sql`** es la fuente de verdad de la base de datos (incluye triggers y restricciones). Los modelos de `backend/models/` están alineados con este esquema.
 - Las importaciones internas del backend usan rutas absolutas desde la raíz del paquete (`from backend.models...`, `from backend.controllers...`), por lo que el servidor debe ejecutarse siempre como `backend.main:app` desde la raíz del proyecto (o `/app` en Docker).
+- **No** mergear la rama Frontend a develop hasta que las referencias a todos los formularios HTML y otros módulos estén completamente revisadas.
